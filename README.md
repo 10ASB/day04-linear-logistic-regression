@@ -58,3 +58,33 @@ L=-\frac{1}{m}\sum_i [y_i\log(p_i)+(1-y_i)\log(1-p_i)]
 - The examples use small synthetic datasets so the math is easy to inspect.
 - These are educational implementations, not production-ready estimators.
 - A separate train/test split is used for evaluation. Feature scaling and data leakage should be considered for real datasets.
+
+---
+
+## Roadmap description
+
+### Theory
+- Linear regression: hypothesis, mean squared error (MSE) cost, normal equation vs gradient descent.
+- Linear-regression assumptions and how to check them.
+- Logistic regression: sigmoid, log-odds, binary cross-entropy, and decision boundary.
+- Regularization: L1 (Lasso) vs L2 (Ridge) vs ElasticNet — geometry and effect on weights.
+- Multiclass classification: one-vs-rest and softmax.
+
+### Hands-on lab
+- Implement linear regression from scratch in NumPy using gradient descent and a cost curve; compare coefficients with `sklearn.linear_model.LinearRegression`.
+- Implement logistic regression from scratch; compare with `sklearn.linear_model.LogisticRegression`.
+- Apply Ridge and Lasso; plot coefficient shrinkage against alpha.
+
+### Expected deliverable
+- `day04_regression_from_scratch.ipynb` (or organized Python equivalents). Scratch and scikit-learn results should match within a reasonable numerical tolerance.
+
+### Practical completion checklist
+- [ ] Train linear regression and record its cost curve.
+- [ ] Explain the linear-regression assumptions.
+- [ ] Implement sigmoid and binary cross-entropy.
+- [ ] Compare scratch implementations against scikit-learn baselines.
+- [ ] Compare Ridge, Lasso, and ElasticNet effects on coefficients.
+- [ ] Explore one-vs-rest and softmax for multiclass classification.
+
+### Note
+The existing scripts are a starting point for the day; the full roadmap lab also requires regularization, multiclass discussion, and comparison against scikit-learn.
