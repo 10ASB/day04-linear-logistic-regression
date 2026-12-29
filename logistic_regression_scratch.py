@@ -15,6 +15,8 @@ def fit_logistic_regression(X, y, learning_rate=0.1, epochs=3000):
 
     if X.ndim != 2 or X.shape[0] != y.shape[0]:
         raise ValueError("X must be 2D and have the same number of rows as y.")
+    if not X.size or not np.isfinite(X).all():
+        raise ValueError("Expected nonempty finite training features.")
     if not np.isin(y, [0, 1]).all():
         raise ValueError("y must contain only binary labels 0 and 1.")
     if learning_rate <= 0 or epochs <= 0:
@@ -26,12 +28,11 @@ def fit_logistic_regression(X, y, learning_rate=0.1, epochs=3000):
     losses = []
 
     for _ in range(epochs):
-        probabilities = sigmoid(X @ weights + bias)
-        eps = 1e-12
-        loss = -np.mean(
-            y * np.log(probabilities + eps)
-            + (1 - y) * np.log(1 - probabilities + eps)
-        )
+        logits = X @ weights + bias
+        probabilities = sigmoid(logits)
+        # Compute cross-entropy in logit space to avoid clipping large losses.
+        signed = np.where(y == 1, -logits, logits)
+        loss = np.logaddexp(0, signed).mean()
         losses.append(float(loss))
 
         grad_w = (X.T @ (probabilities - y)) / n_samples
@@ -93,3 +94,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
