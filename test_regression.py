@@ -26,5 +26,18 @@ class RegressionTests(unittest.TestCase):
             logistic.fit_logistic_regression([[0],[1]], [0,2])
 
 
+    def test_confident_error_is_not_capped_by_epsilon(self):
+        # The second pass sees the same logit for all three rows.
+        # One incorrect prediction contributes almost the entire loss.
+        _, _, losses = logistic.fit_logistic_regression([[100]]*3, [1,1,0], epochs=2)
+        logit = .1 * (100**2 + 1) / 6
+        self.assertAlmostEqual(losses[0], np.log(2))
+        self.assertAlmostEqual(losses[1], logit/3)
+
+    def test_invalid_design_matrices(self):
+        for matrix, labels in [([[]], [1]), ([[np.nan]], [1]), ([[np.inf]], [0])]:
+            with self.assertRaises(ValueError):
+                logistic.fit_logistic_regression(matrix, labels)
+
 if __name__ == '__main__':
     unittest.main()
