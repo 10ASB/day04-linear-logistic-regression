@@ -11,7 +11,11 @@ def sigmoid(z):
 def fit_logistic_regression(X, y, learning_rate=0.1, epochs=3000):
     """Fit a binary classifier using binary cross-entropy and gradient descent."""
     X = np.asarray(X, dtype=float)
-    y = np.asarray(y, dtype=float).reshape(-1)
+    y = np.asarray(y, dtype=float)
+    if y.ndim == 2 and y.shape[1] == 1:
+        y = y[:, 0]
+    if y.ndim != 1 or not np.isfinite(y).all():
+        raise ValueError("Expected one finite target per row.")
 
     if X.ndim != 2 or X.shape[0] != y.shape[0]:
         raise ValueError("X must be 2D and have the same number of rows as y.")
@@ -19,7 +23,9 @@ def fit_logistic_regression(X, y, learning_rate=0.1, epochs=3000):
         raise ValueError("Expected nonempty finite training features.")
     if not np.isin(y, [0, 1]).all():
         raise ValueError("y must contain only binary labels 0 and 1.")
-    if learning_rate <= 0 or epochs <= 0:
+    if not isinstance(epochs, (int, np.integer)) or isinstance(epochs, bool):
+        raise ValueError("epochs must be an integer.")
+    if not np.isfinite(learning_rate) or learning_rate <= 0 or epochs <= 0:
         raise ValueError("learning_rate and epochs must be positive.")
 
     n_samples, n_features = X.shape
@@ -94,4 +100,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

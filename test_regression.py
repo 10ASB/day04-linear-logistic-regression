@@ -39,5 +39,16 @@ class RegressionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 logistic.fit_logistic_regression(matrix, labels)
 
+    def test_invalid_training_data_and_controls(self):
+        for fit in (linear.fit_linear_regression, logistic.fit_logistic_regression):
+            for X, y in [(np.empty((0, 1)), []), ([[np.inf]], [0]),
+                         ([[1]], [np.nan]), (np.ones((4, 1)), [[0, 1], [0, 1]])]:
+                with self.assertRaises(ValueError):
+                    fit(X, y, epochs=1)
+            for kwargs in [dict(learning_rate=np.nan), dict(epochs=1.5), dict(epochs=True)]:
+                with self.assertRaises(ValueError):
+                    fit([[1]], [1], **kwargs)
+
+
 if __name__ == '__main__':
     unittest.main()

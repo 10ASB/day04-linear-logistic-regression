@@ -5,13 +5,21 @@ import numpy as np
 def fit_linear_regression(X, y, learning_rate=0.05, epochs=2000):
     """Fit y_hat = X @ weights + bias using mean squared error."""
     X = np.asarray(X, dtype=float)
-    y = np.asarray(y, dtype=float).reshape(-1)
+    y = np.asarray(y, dtype=float)
+    if y.ndim == 2 and y.shape[1] == 1:
+        y = y[:, 0]
+    if y.ndim != 1 or not np.isfinite(y).all():
+        raise ValueError("Expected one finite target per row.")
 
     if X.ndim != 2 or X.shape[0] != y.shape[0]:
         raise ValueError("X must be 2D and have the same number of rows as y.")
-    if learning_rate <= 0 or epochs <= 0:
+    if not isinstance(epochs, (int, np.integer)) or isinstance(epochs, bool):
+        raise ValueError("epochs must be an integer.")
+    if not np.isfinite(learning_rate) or learning_rate <= 0 or epochs <= 0:
         raise ValueError("learning_rate and epochs must be positive.")
 
+    if not X.size or not np.isfinite(X).all():
+        raise ValueError("Expected nonempty finite training features.")
     n_samples, n_features = X.shape
     weights = np.zeros(n_features)
     bias = 0.0
